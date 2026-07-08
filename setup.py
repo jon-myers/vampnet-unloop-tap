@@ -27,6 +27,7 @@ setup(
     packages=find_packages(),
     install_requires=[
         "torch==2.4.1",
+        "torchaudio==2.4.1",
         "argbind>=0.3.2",
         "numpy==1.23",
         "wavebeat @ git+https://github.com/hugofloresgarcia/wavebeat",
