@@ -711,20 +711,25 @@ with gr.Blocks() as demo:
     )
 
 
-    app = build_endpoint(
-        model_card=ModelCard(
-            name="vampnet",
-            description="generating audio by filling in the blanks.",
-            author="hugo flores garcía et al. (descript/northwestern)",
-            tags=["sound", "generation",],
-            midi_in=False,
-            midi_out=False,
-        ), 
-        components=[
-            sampletemp, periodic_p, dropout, n_mask_codebooks, model_choice, beat_mask_ms
-        ],
-        process_fn=harp_vamp,
-    )
+    # HARP (DAW plugin) endpoint. Optional and not needed for the unloop /
+    # gradio-client workflow, so a pyharp API mismatch must not block launch.
+    try:
+        app = build_endpoint(
+            model_card=ModelCard(
+                name="vampnet",
+                description="generating audio by filling in the blanks.",
+                author="hugo flores garcía et al. (descript/northwestern)",
+                tags=["sound", "generation",],
+                midi_in=False,
+                midi_out=False,
+            ),
+            components=[
+                sampletemp, periodic_p, dropout, n_mask_codebooks, model_choice, beat_mask_ms
+            ],
+            process_fn=harp_vamp,
+        )
+    except TypeError as e:
+        print(f"skipping HARP endpoint (incompatible pyharp version): {e}")
 
 try:
     demo.queue()
